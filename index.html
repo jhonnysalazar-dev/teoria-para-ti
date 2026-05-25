@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tengo una teoría sobre ti ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#ff4b5c;
+    --secondary:#ff7b89;
+    --bg:#fff5f6;
+    --text:#444;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:var(--bg);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+    overflow-x:hidden; /* Mejorado para evitar scroll lateral */
+}
+
+.container{
+    width:100%;
+    max-width:420px;
+    background:white;
+    padding:25px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.12);
+    position:relative;
+}
+
+.screen{
+    display:none;
+    animation:fade .5s ease;
+}
+
+.screen.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* CORRECCIÓN DE IMAGEN AQUÍ */
+img{
+    width:100%;
+    height:auto; /* Cambiado de 220px a auto para ver la foto completa */
+    max-height: 400px; /* Límite opcional para que no sea gigante en fotos verticales */
+    object-fit: contain; 
+    border-radius:18px;
+    margin:15px 0;
+}
+
+h2,h3{
+    color:var(--primary);
+    margin-bottom:15px;
+}
+
+p{
+    line-height:1.6;
+    color:var(--text);
+}
+
+button{
+    width:100%;
+    border:none;
+    background:var(--primary);
+    color:white;
+    padding:13px;
+    border-radius:50px;
+    margin-top:10px;
+    font-size:15px;
+    cursor:pointer;
+    transition:.3s;
+    font-weight:600;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+.option{
+    margin-top:10px;
+}
+
+.feedback{
+    margin-top:20px;
+    display:none;
+}
+
+#btn-lucky{
+    position:relative;
+    width:auto;
+    padding:12px 30px;
+}
+
+.banner{
+    background:#ffe8eb;
+    border:2px solid var(--primary);
+    padding:20px;
+    border-radius:18px;
+    margin-bottom:20px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="screen active" id="s0">
+    <h2>Tengo una teoría sobre ti... 🕵️‍♂️</h2>
+    <p>
+        Tengo una teoría sobre ti que nació de mí,
+        pero necesito que me ayudes a comprobarla.
+    </p>
+    <button onclick="next(1)">
+        Aceptar el reto
+    </button>
+</div>
+
+<div class="screen" id="s1">
+    <img src="foto1.jpg">
+    <h3>1.</h3>
+    <p>
+        ¿Cuál crees que fue mi nivel de nervios
+        la primera vez que te hablé?
+    </p>
+    <div id="opts1">
+        <button class="option" onclick="showFeedback(1)">10%</button>
+        <button class="option" onclick="showFeedback(1)">50%</button>
+        <button class="option" onclick="showFeedback(1)">1000%</button>
+    </div>
+    <div class="feedback" id="res1">
+        <p><b>Respuesta correcta: 1000%. 😅</b></p>
+        <button onclick="next(2)">Siguiente</button>
+    </div>
+</div>
+
+<div class="screen" id="s2">
+    <img src="foto2.jpg">
+    <p>
+        Si dejáramos de competir por quién tiene más orgullo,
+        ¿qué pretexto usarías para escribirme? 😌
+    </p>
+    <div id="opts2">
+        <button onclick="showFeedback(2)">Pedirme ayuda.</button>
+        <button onclick="showFeedback(2)">Preguntarme cualquier cosa.</button>
+        <button onclick="showFeedback(2)">Inventarte una emergencia.</button>
+        <button onclick="showFeedback(2)">Ninguno: Siempre he sido así y ya; me gusta que tú me escribas primero.</button>
+    </div>
+    <div class="feedback" id="res2">
+        <p><b>Ujum... apuesto que te gustó mucho la cuarta opción. 😌</b></p>
+        <button onclick="next(3)">Continuar</button>
+    </div>
+</div>
+
+<div class="screen" id="s3">
+    <img src="foto3.jpg">
+    <p>Encuentra el botón correcto:</p>
+    <div style="height:120px;display:flex;justify-content:center;align-items:center;">
+        <button id="btn-lucky" onmouseover="moveBtn()" ontouchstart="moveBtn()" onclick="next(4)">
+            AQUÍ
+        </button>
+    </div>
+</div>
+
+<div class="screen" id="s4">
+    <img src="beso.jpg">
+    <button onclick="next(5)">Seguir</button>
+</div>
+
+<div class="screen" id="s5">
+    <img src="foto4.jpg">
+    <p>¿Cuál es tu arma secreta para tenerme así? 😏❤️</p>
+    <div id="opts5">
+        <button onclick="showFeedback(5)">Tu sonrisa.</button>
+        <button onclick="showFeedback(5)">Tu personalidad.</button>
+        <button onclick="showFeedback(5)">Tu inteligencia.</button>
+        <button onclick="showFeedback(5)">Óyeme, la combinación de las tres es ilegal.</button>
+    </div>
+    <div class="feedback" id="res5">
+        <p>Honestamente... esta pregunta le queda faltando más respuestas, pero ya sabemos quién es la culpable. ❤️</p>
+        <button onclick="next(6)">Ver resultado final</button>
+    </div>
+</div>
+
+<div class="screen" id="s6">
+    <h3>¡Genial!</h3>
+    <p style="text-align:left">
+        Me alegra que hayas llegado hasta aquí. <br><br>
+        Te comento qué sucede actualmente: <br><br>
+        Me gusta hablar contigo a pesar de que no sea muy constante. <br><br>
+        Me gusta tu forma de ver las cosas y cómo le haces para engancharte con el compromiso contigo misma. <br><br>
+        Me gusta la pasión que tienes por lo que haces y cómo ayudas a los demás. <br><br>
+        Y sí, también me gusta esa sonrisa que aparece de vez en cuando, que cuando la miro se desaparece lo que hay a mi alrededor y que siempre consigue mejorarme el día cuando te tenía cerca.
+    </p>
+    <button onclick="next(7)">Hay algo más</button>
+</div>
+
+<div class="screen" id="s7">
+    <p>
+        Así que, después de este cuestionario extremadamente científico,
+        llegué a una conclusión:
+    </p>
+    <button onclick="next(8)">Quiero saber ya</button>
+</div>
+
+<div class="screen" id="s8">
+    <p style="text-align:left">
+        Me gustas y yo creo ya sobrepaso esa etapa realmente. <br><br>
+        Y como toda buena investigación merece una comprobación práctica, me gustaría verte pronto y compartir un rato más contigo. <br><br>
+        Prometo llevar buena conversación, algunas risas y tratar de no quedarme observándote demasiado. <br><br>
+        No hablar del pasado y más bien vivir el presente, aunque la parte de quedarme observándote no puedo garantizarla al 100%. ❤️
+    </p>
+    <button onclick="next(9)">Todavía hay algo más</button>
+</div>
+
+<div class="screen" id="s9">
+    <h2>¿Te gustaría salir conmigo a tomar un café?</h2>
+    <button onclick="next(10)">Sí ☕</button>
+    <button onclick="next(10)">Claro ☕</button>
+    <button onclick="next(10)">Por supuesto ☕</button>
+</div>
+
+<div class="screen" id="s10">
+    <div class="banner">
+        <h3>¡Genial!</h3>
+        <p>Me pongo de acuerdo contigo ahora mismo. 😊</p>
+    </div>
+    <button onclick="enviarWhatsapp()">Aceptar</button>
+</div>
+
+</div>
+
+<script>
+function next(n){
+    document.querySelectorAll('.screen').forEach(e=>e.classList.remove('active'));
+    document.getElementById('s'+n).classList.add('active');
+}
+
+function showFeedback(n){
+    document.getElementById('opts'+n).style.display='none';
+    document.getElementById('res'+n).style.display='block';
+}
+
+function moveBtn(){
+    const btn=document.getElementById('btn-lucky');
+    const x=Math.random()*280-140;
+    const y=Math.random()*180-90;
+    btn.style.transform=`translate(${x}px,${y}px)`;
+}
+
+function enviarWhatsapp(){
+    const telefono="573156323148"; // CAMBIA ESTE NÚMERO POR EL TUYO
+    const mensaje=encodeURIComponent("Acepto tu invitación amor ❤️☕");
+    window.location.href=`https://wa.me/${telefono}?text=${mensaje}`;
+}
+</script>
+
+</body>
+</html>
